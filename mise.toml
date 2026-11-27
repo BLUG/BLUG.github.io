@@ -1,8 +1,10 @@
 [tools]
-hugo-extended = "latest"
+# Hugo Blox v0.10.0 still uses module.mounts.includeFiles, removed in newer Hugo.
+hugo-extended = "0.166.0"
 go = "latest"
 node = "latest"
 python = "latest"
+gh = "latest"
 
 [tasks.install]
 description = "Install npm dependencies"
