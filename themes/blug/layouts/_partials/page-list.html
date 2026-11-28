@@ -1,0 +1,15 @@
+<ul class="page-list" role="list">
+  {{ $heading := .heading | default "h3" }}
+  {{ range .pages }}
+    <li>
+      <article class="list-entry">
+        {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date | time.Format "2006-01-02" }}</time>{{ end }}
+        <div>
+          {{ printf "<%s>" $heading | safeHTML }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ printf "</%s>" $heading | safeHTML }}
+          {{ with .Params.authors }}<p class="metadata">{{ delimit . ", " }}</p>{{ end }}
+          {{ with .Params.summary | default .Summary }}<p>{{ . | plainify }}</p>{{ end }}
+        </div>
+      </article>
+    </li>
+  {{ end }}
+</ul>

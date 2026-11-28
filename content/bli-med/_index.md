@@ -1,5 +1,7 @@
 ---
 title: Bli med
+aliases:
+  - /bli-med/page/1/
 ---
 
 BLUG er åpen for alle som er interessert i GNU/Linux, BSD og fri programvare, enten du er nybegynner, entusiast eller jobber med teknologien til daglig.

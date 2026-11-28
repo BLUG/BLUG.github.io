@@ -1,0 +1,28 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ $title := site.Title }}
+{{ if not .IsHome }}{{ $title = printf "%s | %s" .Title site.Title }}{{ end }}
+<title>{{ $title }}</title>
+{{ $description := .Description | default .Params.summary | default site.Params.description | plainify }}
+<meta name="description" content="{{ $description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{ with .OutputFormats.Get "RSS" }}
+  <link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">
+{{ end }}
+{{ with resources.Get "media/icon.png" }}
+  {{ $icon := .Resize "48x48" }}
+  <link rel="icon" type="image/png" href="{{ $icon.RelPermalink }}">
+{{ end }}
+{{ $css := resources.Get "css/style.css" | minify | fingerprint "sha256" }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+{{ with partial "featured-image.html" . }}
+  <meta property="og:image" content="{{ .Permalink }}">
+{{ end }}
+{{ with site.Params.fediverse_creator }}
+  <meta name="fediverse:creator" content="{{ . }}">
+{{ end }}

@@ -1,0 +1,21 @@
+{{ define "main" }}
+  {{ if and .Content (not .RegularPages) }}
+    {{ partial "article.html" . }}
+  {{ else }}
+    <div class="article container">
+      <h1 id="content" tabindex="-1">{{ .Title }}</h1>
+      <div class="prose">{{ .Content }}</div>
+      {{ $pages := .RegularPages.ByDate.Reverse }}
+      {{ if eq .Kind "taxonomy" }}{{ $pages = .Pages.ByTitle }}{{ end }}
+      {{ $paginator := .Paginate $pages }}
+      {{ partial "page-list.html" (dict "pages" $paginator.Pages "heading" "h2") }}
+      {{ if gt $paginator.TotalPages 1 }}
+        <nav class="pagination" aria-label="Sider">
+          {{ with $paginator.Prev }}<a href="{{ .URL }}" rel="prev">Forrige side</a>{{ end }}
+          <span>Side {{ $paginator.PageNumber }} av {{ $paginator.TotalPages }}</span>
+          {{ with $paginator.Next }}<a href="{{ .URL }}" rel="next">Neste side</a>{{ end }}
+        </nav>
+      {{ end }}
+    </div>
+  {{ end }}
+{{ end }}

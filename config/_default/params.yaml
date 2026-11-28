@@ -1,29 +1,14 @@
-appearance:
-  theme_day: minimal
-  font: native
+description: BLUG - Bergen Linux (and BSD) User Group
+logo: blug_logo.png
+fediverse_creator: '@blug@cyberplace.social'
 
-header:
-  navbar:
-    logo:
-      filename: blug_logo.png
-      text: BLUG
-
-marketing:
-  seo:
-    site_type: Organization
-    local_business_type: ''
-    org_name: 'Bergen Linux User Group'
-    description: 'BLUG - Bergen Linux (and BSD) User Group'
-
-site_footer:
-  copyright: "&copy; {year} BLUG"
-
-locale:
-  date_format: '2006-01-02'
-  time_format: '15:04'
-
-features:
-  math:
-    enable: false
-  syntax_highlight:
-    enable: true
+contact:
+  email: blug@blug.linux.no
+  visit: Vi møtes hver torsdag kveld (fra ca kl 19) på Henrik Øl og Vinstue for samtaler og god drikke
+  social:
+    - name: Mastodon
+      url: https://cyberplace.social/@blug
+    - name: Facebook
+      url: https://www.facebook.com/BergenLUG/
+    - name: GitHub
+      url: https://github.com/BLUG

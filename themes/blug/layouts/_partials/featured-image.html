@@ -1,0 +1,7 @@
+{{ $image := .Resources.GetMatch "featured*" }}
+{{ with .Params.image.filename }}
+  {{ if not (urls.Parse .).IsAbs }}
+    {{ $image = resources.Get (printf "media/%s" .) }}
+  {{ end }}
+{{ end }}
+{{ return $image }}

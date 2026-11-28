@@ -1,0 +1,5 @@
+{{ with .Params.links }}
+  <ul class="resource-links" role="list">
+    {{ range . }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}
+  </ul>
+{{ end }}

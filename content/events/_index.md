@@ -1,3 +1,3 @@
 ---
-title: "Recent & Upcoming Talks"
+title: "Foredrag og møter"
 ---

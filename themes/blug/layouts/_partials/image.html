@@ -1,0 +1,9 @@
+{{ $page := .page }}
+{{ with partial "featured-image.html" $page }}
+  {{ $image := . }}
+  {{ if ne .MediaType.SubType "svg" }}{{ $image = .Fit "1200x1200 webp" }}{{ end }}
+  <figure class="featured-image">
+    <img src="{{ $image.RelPermalink }}"{{ if ne .MediaType.SubType "svg" }} width="{{ $image.Width }}" height="{{ $image.Height }}"{{ end }} alt="{{ $page.Params.image.alt_text | default $page.Title }}"{{ if $.lazy }} loading="lazy"{{ end }} decoding="async">
+    {{ with $page.Params.image.caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+  </figure>
+{{ end }}

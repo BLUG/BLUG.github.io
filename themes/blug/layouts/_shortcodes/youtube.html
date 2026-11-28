@@ -1,0 +1,2 @@
+{{ $id := .Get "id" | default (.Get 0) }}
+<p class="video-link"><a href="https://www.youtube.com/watch?v={{ $id }}">Se videoen på YouTube{{ with .Get "title" }}: {{ . }}{{ end }}</a></p>

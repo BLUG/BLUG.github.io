@@ -1,0 +1,103 @@
+{{ define "main" }}
+  <section id="about" class="hero container">
+    <div class="prose">
+      <h1 id="content" tabindex="-1">{{ .Title }}</h1>
+      {{ .Content }}
+    </div>
+    {{ with resources.Get (printf "media/%s" site.Params.logo) }}
+      {{ $small := .Resize "480x webp" }}
+      {{ $large := .Resize "960x webp" }}
+      <img class="hero-logo" src="{{ $small.RelPermalink }}" srcset="{{ $small.RelPermalink }} 480w, {{ $large.RelPermalink }} 960w" sizes="(min-width: 48rem) 45vw, 90vw" width="{{ $small.Width }}" height="{{ $small.Height }}" alt="Tux og BSD-maskoten under BLUG-paraplyen" fetchpriority="high">
+    {{ end }}
+  </section>
+
+  {{ $events := where site.RegularPages "Section" "events" }}
+  {{ $upcoming := slice }}
+  {{ $past := slice }}
+  {{ range $events.ByDate }}
+    {{ $end := .Date }}
+    {{ with .Params.date_end }}{{ $end = time.AsTime . }}{{ end }}
+    {{ if ge $end now }}
+      {{ $upcoming = $upcoming | append . }}
+    {{ else }}
+      {{ $past = $past | append . }}
+    {{ end }}
+  {{ end }}
+  <div id="events">
+    <section id="next-event" class="home-section">
+      <div class="narrow container">
+        <h2>Neste møte</h2>
+        {{ range first 1 $upcoming }}
+          {{ partial "card.html" . }}
+        {{ else }}
+          <p class="empty-state">Ingen nye foredrag er annonsert ennå. <a href="{{ "bli-med/" | relURL }}">Bli med oss på Henrik hver torsdag!</a></p>
+        {{ end }}
+      </div>
+    </section>
+    <section id="upcoming-events" class="home-section">
+      <div class="narrow container">
+        <h2>Kommende møter</h2>
+        {{ $remaining := after 1 $upcoming }}
+        {{ if $remaining }}
+          {{ partial "page-list.html" (dict "pages" (first 10 $remaining)) }}
+        {{ else }}
+          <p class="empty-state">Flere møter annonseres her når de er klare.</p>
+        {{ end }}
+      </div>
+    </section>
+    <section id="past-events" class="home-section">
+      <div class="narrow container">
+        <h2>Tidligere møter</h2>
+        {{ partial "page-list.html" (dict "pages" (first 10 (sort $past "Date" "desc"))) }}
+        <p><a href="{{ "events/" | relURL }}">Alle foredrag og møter</a></p>
+      </div>
+    </section>
+  </div>
+  <section id="publications" class="home-section">
+    <div class="narrow container">
+      <h2>Siste presentasjoner</h2>
+      {{ partial "page-list.html" (dict "pages" (first 10 (where site.RegularPages "Section" "publication").ByDate.Reverse)) }}
+    </div>
+  </section>
+  <section id="projects" class="home-section">
+    <div class="narrow container">
+      <h2>Prosjekter</h2>
+      <div class="card-grid">
+        {{ range where site.RegularPages "Section" "project" }}
+          {{ partial "card.html" . }}
+        {{ end }}
+      </div>
+    </div>
+  </section>
+  <section id="medlemmer" class="home-section">
+    <div class="container">
+      <h2>Blogger og prosjekter</h2>
+      <p class="section-intro">Fra våre medlemmer</p>
+      <ul class="card-grid member-links" role="list">
+        {{ range .Params.members }}
+          <li class="panel prose">{{ .description | markdownify }}</li>
+        {{ end }}
+      </ul>
+    </div>
+  </section>
+  <section id="contact" class="home-section">
+    <div class="container">
+      <h2>Kontakt</h2>
+      <div class="card-grid">
+        <div class="panel">
+          <h3>Møt oss</h3>
+          <p>{{ site.Params.contact.visit }}</p>
+        </div>
+        <div class="panel">
+          <h3>Hold kontakten</h3>
+          <p><a href="mailto:{{ site.Params.contact.email }}">{{ site.Params.contact.email }}</a></p>
+          <ul class="social-links" role="list">
+            {{ range site.Params.contact.social }}
+              <li><a href="{{ .url }}" rel="me">{{ .name }}</a></li>
+            {{ end }}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+{{ end }}

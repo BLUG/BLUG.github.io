@@ -1,0 +1,7 @@
+name = "BLUG"
+description = "A local, JavaScript-free theme with spacious sections and rounded cards."
+min_version = "0.158.0"
+
+[author]
+name = "Bergen Linux User Group"
+homepage = "https://www.blug.linux.no/"

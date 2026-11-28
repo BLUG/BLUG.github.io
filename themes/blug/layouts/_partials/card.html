@@ -1,0 +1,12 @@
+<article class="card">
+  {{ partial "image.html" (dict "page" . "lazy" true) }}
+  <div class="card-content">
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{ if eq .Section "events" }}
+      <p class="metadata">{{ partial "event-date.html" . }}</p>
+      {{ with .Params.location }}<p class="metadata">{{ . }}</p>{{ end }}
+    {{ end }}
+    <p>{{ .Params.summary | default .Summary | plainify }}</p>
+    {{ with .Params.authors }}<p class="metadata">{{ delimit . ", " }}</p>{{ end }}
+  </div>
+</article>

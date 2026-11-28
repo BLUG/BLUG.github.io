@@ -3,7 +3,7 @@ main:
     url: '/#about'
     weight: 1
   - name: Foredrag og møter
-    url: '/#events'
+    url: '/events/'
     weight: 2
   - name: Prosjekter
     url: '/#projects'

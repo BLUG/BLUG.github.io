@@ -1,0 +1,23 @@
+<article class="article container">
+  <h1 id="content" tabindex="-1">{{ .Title }}</h1>
+  {{ if and (not .Date.IsZero) (ne .Params.hide_date true) }}
+    <p class="metadata">{{ if eq .Section "events" }}Publisert {{ .PublishDate | time.Format "2006-01-02" }}{{ else }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2006-01-02" }}</time>{{ end }}</p>
+  {{ end }}
+  {{ with .Params.authors }}<p class="metadata">{{ delimit . ", " }}</p>{{ end }}
+  {{ partial "page-links.html" . }}
+  {{ if not .Params.image.preview_only }}{{ partial "image.html" (dict "page" .) }}{{ end }}
+  {{ if or (eq .Section "events") .Params.abstract .Params.publication }}
+    <dl class="event-details">
+      {{ if eq .Section "events" }}
+        <dt>Dato</dt><dd>{{ partial "event-date.html" . }}</dd>
+      {{ end }}
+      {{ with .Params.event }}
+        <dt>Arrangement</dt><dd>{{ with $.Params.event_url }}<a href="{{ . }}">{{ end }}{{ . }}{{ if $.Params.event_url }}</a>{{ end }}</dd>
+      {{ end }}
+      {{ with .Params.location }}<dt>Sted</dt><dd>{{ . }}</dd>{{ end }}
+      {{ with .Params.abstract }}<dt>Sammendrag</dt><dd>{{ . | markdownify }}</dd>{{ end }}
+      {{ with .Params.publication }}<dt>Publikasjon</dt><dd>{{ . | markdownify }}</dd>{{ end }}
+    </dl>
+  {{ end }}
+  <div class="prose">{{ .Content }}</div>
+</article>

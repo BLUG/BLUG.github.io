@@ -1,0 +1,5 @@
+<time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date | time.Format "2. January 2006, kl. 15:04" }}</time>
+{{ with .Params.date_end }}
+  {{ $end := time.AsTime . }}
+  – <time datetime="{{ $end.Format "2006-01-02T15:04:05Z07:00" }}">{{ $end | time.Format "2. January 2006, kl. 15:04" }}</time>
+{{ end }}
